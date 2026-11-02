@@ -1,9 +1,3 @@
-
-
-
-
-
-
 library(bigrquery)
 library(dplyr)
 library(tidyverse)
@@ -115,30 +109,61 @@ fit_glm_unajusted <- glm(
 )
 
 
-fit_glm_adjusted <- glm(
-  Multiple_Sclerosis_EHS ~ exposure_group + sex_male + Health_insurance + 
-    Age_group + Grade_school + Employment_status + Household_income + House_own_rent,
+fit_glm_adjusted_1 <- glm(
+  Multiple_Sclerosis_EHS ~ exposure_group + sex_male + Age_group,
+  data = df,
+  family = binomial(link = "logit")
+)
+
+fit_glm_adjusted_2 <- glm(
+  Multiple_Sclerosis_EHS ~ exposure_group + sex_male + Age_group + Grade_school + Household_income + House_own_rent,
+  data = df,
+  family = binomial(link = "logit")
+)
+
+fit_glm_adjusted_3 <- glm(
+  Multiple_Sclerosis_EHS ~ exposure_group + sex_male + Age_group + Grade_school + Household_income + House_own_rent + Health_insurance,
+  data = df,
+  family = binomial(link = "logit")
+)
+
+fit_glm_adjusted_4 <- glm(
+  Multiple_Sclerosis_EHS ~ exposure_group + sex_male + Age_group + Grade_school + Household_income + House_own_rent + Health_insurance + Employment_status,
+  data = df,
+  family = binomial(link = "logit")
+)
+
+fit_glm_adjusted_region <- glm(
+  Multiple_Sclerosis_EHS ~ exposure_group + Postal_code_1st +
+    sex_male + Age_group + Grade_school + Household_income + House_own_rent + Health_insurance + Employment_status,
   data = df,
   family = binomial(link = "logit")
 )
 
 
+# Evaluation of including the interaction term
+anova(fit_glm_adjusted_1, fit_glm_adjusted_2, test = "Chisq")
+anova(fit_glm_adjusted_2, fit_glm_adjusted_3, test = "Chisq")
+anova(fit_glm_adjusted_3, fit_glm_adjusted_4, test = "Chisq")
+anova(fit_glm_adjusted_4, fit_glm_adjusted_region, test = "Chisq")
 
 #----------------------------(1) Brief summary of Result
-summary(fit_glm_unajusted)
+#summary(fit_glm_unajusted)
 summary(fit_glm_adjusted)
+summary(fit_glm_adjusted_region)
+summary(fit_glm_adjusted_region_interaction)
 
 #----------------------------(2) Parameter & 95%CI
 coef_adjusted <- cbind(
-  Estimate = coef(fit_glm_adjusted), 
-  confint.default(fit_glm_adjusted)
+  Estimate = coef(fit_glm_adjusted_region), 
+  confint.default(fit_glm_adjusted_region)
 )
 
 print(round(coef_adjusted, 3))
 
 
 ##----------------------------(3) Odds ratio & 95% CI
-adj_OR <- exp(cbind(OR = coef(fit_glm_adjusted), confint.default(fit_glm_adjusted)))
+adj_OR <- exp(cbind(OR = coef(fit_glm_adjusted_region), confint.default(fit_glm_adjusted_region)))
 print(round(adj_OR, 3))
 
 
