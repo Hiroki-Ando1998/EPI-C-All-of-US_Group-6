@@ -155,3 +155,68 @@ print(round(adj_OR, 3))
 
 
 print(round(adj_OR, 3))
+
+
+#----------------------------------------------------------------------------------------------------Stratification
+
+df_1 <- df %>% filter(Postal_code_1st == "Northeast")
+df_2 <- df %>% filter(Postal_code_1st == "Midwest")
+df_3 <- df %>% filter(Postal_code_1st == "South")
+df_4 <- df %>% filter(Postal_code_1st == "West")
+
+
+nrow(df_1)
+nrow(df_2)
+nrow(df_3)
+nrow(df_4)
+
+#Rheumatoid_EHS, Psoriasis_EHS, Multiple_Sclerosis_EHS
+
+fit_glm_adjusted_st <- glm(
+  Psoriasis ~ exposure_group +
+    sex_male + Health_insurance + Age_group + Grade_school + Employment_status + Household_income + House_own_rent,
+  data = df_4,
+  family = binomial(link = "logit")
+)
+
+summary(fit_glm_adjusted_st)
+coef_adjusted <- cbind(Estimate = coef(fit_glm_adjusted_st), confint.default(fit_glm_adjusted_st))
+
+##----------------------------(3) Odds ratio & 95% CI
+adj_OR_st <- exp(cbind(OR = coef(fit_glm_adjusted_st), confint.default(fit_glm_adjusted_st)))
+print(round(adj_OR_st, 3))
+
+
+
+df_1_p <- df %>% filter(Postal_code_1st == "Northeast" & Psoriasis == 1)
+df_2_p <- df %>% filter(Postal_code_1st == "Midwest" & Psoriasis == 1)
+df_3_p <- df %>% filter(Postal_code_1st == "South" & Psoriasis == 1)
+df_4_p <- df %>% filter(Postal_code_1st == "West" & Psoriasis == 1)
+
+nrow(df_1_p)
+nrow(df_2_p)
+nrow(df_3_p)
+nrow(df_4_p)
+
+df_1_m <- df %>% filter(Postal_code_1st == "Northeast" & Multiple_Sclerosis_EHS == 1)
+df_2_m <- df %>% filter(Postal_code_1st == "Midwest" & Multiple_Sclerosis_EHS == 1)
+df_3_m <- df %>% filter(Postal_code_1st == "South" & Multiple_Sclerosis_EHS == 1)
+df_4_m <- df %>% filter(Postal_code_1st == "West" & Multiple_Sclerosis_EHS == 1)
+
+nrow(df_1_m)
+nrow(df_2_m)
+nrow(df_3_m)
+nrow(df_4_m)
+
+df_1_r <- df %>% filter(Postal_code_1st == "Northeast" & Rheumatoid_EHS == 1)
+df_2_r <- df %>% filter(Postal_code_1st == "Midwest" & Rheumatoid_EHS == 1)
+df_3_r <- df %>% filter(Postal_code_1st == "South" & Rheumatoid_EHS == 1)
+df_4_r <- df %>% filter(Postal_code_1st == "West" & Rheumatoid_EHS == 1)
+
+nrow(df_1_r)
+nrow(df_2_r)
+nrow(df_3_r)
+nrow(df_4_r)
+
+
+
