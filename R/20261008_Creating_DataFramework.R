@@ -67,6 +67,7 @@ condition_df_all <- condition_df_all_0 %>% arrange(person_id, condition_start_da
 
 #View(condition_df_all)
 
+table(condition_df_all$condition_source_value)
 
 #-------------------------------------------------------------------------(1-C) Visit occurrence data
 visit_files <- file_list[grep("visitOccurrence", file_list)]
