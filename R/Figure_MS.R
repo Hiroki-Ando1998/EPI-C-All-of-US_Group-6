@@ -6,12 +6,13 @@ df <- data.frame(
     "Crude OR:\n1.28 (1.03–1.59)",
     "Model 1 (Demographics):\n1.19 (0.95–1.48)",
     "Model 2 (Demographics + SDOH):\n1.12 (0.89–1.40)",
+    "Adjusted for Employment status:\n1.00 (0.80–1.20)",
     "Final Adjusted Model:\n1.01 (0.80–1.26)"
   ),
-  or    = c(1.28, 1.19, 1.12, 1.01),
-  lower = c(1.03, 0.95, 0.89, 0.80),
-  upper = c(1.59, 1.48, 1.40, 1.26),
-  y     = 4:1
+  or    = c(1.28, 1.19, 1.12, 1.00, 1.01),
+  lower = c(1.03, 0.95, 0.89, 0.80, 0.80),
+  upper = c(1.59, 1.48, 1.40, 1.20, 1.26),
+  y     = 5:1
 )
 
 
@@ -53,7 +54,7 @@ ggplot(df, aes(x = or, y = y)) +
   scale_y_continuous(
     breaks = df$y,
     labels = df$model,
-    limits = c(0.4, 4.5),
+    limits = c(0.4, 5.5),
     expand = c(0, 0)
   ) +
   # Prevent clipping if annotations extend outside the plot area
